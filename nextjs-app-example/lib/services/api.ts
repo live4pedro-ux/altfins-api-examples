@@ -49,10 +49,13 @@ export function setApiKey(key: string, headerName: string = 'X-API-Key'): void {
 }
 
 /**
- * Returns current API configuration
+ * Returns current API configuration without exposing the credential.
  */
 export function getApiConfig(): ApiConfig {
-  return apiConfig;
+  return {
+    apiKey: undefined,
+    apiKeyHeader: apiConfig.apiKeyHeader,
+  };
 }
 
 /**
@@ -97,7 +100,8 @@ export async function callApi<T = unknown>(
     }
 
     console.log(`[API] ${method} ${url}`);
-    console.log('[API] Headers:', finalHeaders);
+    // Log header names only; values can contain API keys or other credentials.
+    console.log('[API] Header names:', Object.keys(finalHeaders));
 
     const response = await fetch(url, {
       method,
