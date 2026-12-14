@@ -17,7 +17,7 @@ Follow these steps to run the application locally.
 
 ### Prerequisites
 
-- Node.js (version 18 or higher recommended)
+- Node.js (version 20.9 or higher recommended)
 - `npm` or `yarn`
 
 ### Installation
@@ -37,19 +37,19 @@ Follow these steps to run the application locally.
 
 ### Configuration
 
-1. Create a `.env.local` file in the root directory.
+1. Copy `.env.example` to `.env.local`.
 2. Add your Altfins API key to the file:
    ```env
-   NEXT_PUBLIC_API_KEY=your_api_key_here
+   ALTFINS_API_KEY=your_api_key_here
    ```
+
+Keep this key server-side. Do not rename it with the `NEXT_PUBLIC_` prefix; Next.js exposes variables with that prefix to browser bundles.
 
 ### Running the Application
 
 1. Start the development server:
    ```bash
    npm run dev
-   # or
-   yarn dev
    ```
 
 2. Open [http://localhost:3000](http://localhost:3000) with your browser to see the application.
@@ -59,4 +59,4 @@ Follow these steps to run the application locally.
 - `app/`: Next.js app directory containing pages and API routes.
 - `lib/services/`: API service logic and helper functions.
 - `lib/components/`: Reusable UI components.
-- `lib/hooks/`: Custom React hooks for data fetching.
+- `lib/hooks/`: Custom hooks for data fetching.
