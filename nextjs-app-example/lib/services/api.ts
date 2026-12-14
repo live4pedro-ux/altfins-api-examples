@@ -34,7 +34,7 @@ interface ApiConfig {
 }
 
 let apiConfig: ApiConfig = {
-  apiKey: process.env.NEXT_PUBLIC_API_KEY,
+  apiKey: process.env.ALTFINS_API_KEY,
   apiKeyHeader: 'X-API-Key',
 };
 
