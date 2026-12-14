@@ -6,7 +6,8 @@
 import { callApi, ApiResponse } from './api';
 
 const ALTFINS_API_BASE = 'https://altfins.com/api/v2/public';
-const API_KEY = process.env.NEXT_PUBLIC_API_KEY;
+// Keep this key server-side: never use the NEXT_PUBLIC_ prefix for credentials.
+const API_KEY = process.env.ALTFINS_API_KEY;
 
 export interface SignalKey {
   [key: string]: unknown;
