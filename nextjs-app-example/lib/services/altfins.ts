@@ -3,7 +3,8 @@
  * Service for calling Altfins API endpoints
  */
 
-import { callApi, ApiResponse } from './api';
+import 'server-only';
+import { callApi } from './api';
 
 const ALTFINS_API_BASE = 'https://altfins.com/api/v2/public';
 // Keep this key server-side: never use the NEXT_PUBLIC_ prefix for credentials.
